@@ -8,48 +8,64 @@ import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.time.Year;
-import java.util.Date;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Data
 @Entity
 @Table(name = "publication")
-public class PublicationModel {
+public class Publication {
 
     @EqualsAndHashCode.Include
     @Id
+    @Column(length = 100000)
     private String title;
-    @Nullable
-    private String doi;
+    @Column(length = 100000)
     private String authors;
     @Nullable
+    @Column(length = 100000)
     private String journal;
+
     @Column(name="publication_year")
-    private Year year;
-    private Date published;
-    private Date ePublished;
+    private int year;
+    private String published;
+    private String ePublished;
     @Nullable
-    private int volume;
+    private String volume;
     @Nullable
-    private int issue;
+    private String issue;
     @Nullable
     private String pages;
     @Nullable
-    private int pmid;
+    private String doi;
+
     @Nullable
-    private int labels;
+    private String pmid;
+    @Nullable
+    @Column(length = 100000)
+    private String labels;
+    @Column(length = 100000)
     private String qualifiers;
+    @Column(length = 100000)
     private String iuid;
+    @Column(length = 100000)
     private String url;
     @Nullable
+    @Column(length = 100000)
     private String doiUrl;
     @Nullable
     private String pubMedUrl;
 
+    public void setYearAsString(String year){
+        if(isNumeric(year))
+            this.year = Integer.parseInt(year);
+    }
 
 
 
+
+    private static boolean isNumeric(String str){
+        return str != null && str.matches("[0-9.]+");
+    }
 
 
 }
