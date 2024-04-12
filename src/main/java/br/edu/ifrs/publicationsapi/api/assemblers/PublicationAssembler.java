@@ -28,4 +28,12 @@ public class PublicationAssembler {
                 .toList();
     }
 
+    public List<PublicationDto> toCollectionDto(List<Publication> publications){
+        return publications
+                .stream()
+                .map(this :: toDto)
+                .toList();
+    }
+
+
 }

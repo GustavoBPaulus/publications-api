@@ -6,6 +6,7 @@ import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import br.edu.ifrs.publicationsapi.domain.services.PublicationService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,10 +22,24 @@ public class PublicationController {
 
     @PostMapping("/send-csv")
     @ResponseStatus(HttpStatus.CREATED)
-    public void submeterCsv(@RequestParam("arquivo") MultipartFile arquivo){
+    public void postCsv(@RequestParam("arquivo") MultipartFile arquivo){
         List<PublicationDto> publicationDtoList = publicationService.convertCsvToPublicationInputList(arquivo);
         List<Publication> publications = publicationAssembler.toCollectionEntity(publicationDtoList);
         publicationService.saveAll(publications);
+    }
+
+    @GetMapping
+    public ResponseEntity<PublicationDto> returnByDoi(@RequestParam("doi") String doi){
+        return publicationService.returnPublicationDtoByDoi(doi)
+                .map(publicationAssembler :: toDto)
+                .map(ResponseEntity :: ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/by-year/{year}")
+    public List<PublicationDto> returnByYear(@PathVariable("year") int year){
+        return publicationAssembler
+                .toCollectionDto(publicationService.returnAllByYear(year));
     }
 
 }

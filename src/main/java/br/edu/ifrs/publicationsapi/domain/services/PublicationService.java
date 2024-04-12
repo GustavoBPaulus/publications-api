@@ -8,19 +8,30 @@ import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @Service
 public class PublicationService {
     private final PublicationRepository publicationRepository;
 
+    @Transactional
     public void saveAll(List<Publication> publications){
         publicationRepository.saveAll(publications);
+    }
+
+    public Optional<Publication> returnPublicationDtoByDoi(String doi){
+        return publicationRepository.findByDoi(doi);
+    }
+
+    public List<Publication> returnAllByYear(int year){
+        return publicationRepository.findByYear(year);
     }
 
     public List<PublicationDto> convertCsvToPublicationInputList(MultipartFile arquivo){
