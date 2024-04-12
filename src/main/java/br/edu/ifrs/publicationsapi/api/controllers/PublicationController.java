@@ -5,11 +5,14 @@ import br.edu.ifrs.publicationsapi.domain.dtos.PublicationDto;
 import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import br.edu.ifrs.publicationsapi.domain.services.PublicationService;
 import lombok.AllArgsConstructor;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.util.List;
 
 @AllArgsConstructor
@@ -40,6 +43,16 @@ public class PublicationController {
     public List<PublicationDto> returnByYear(@PathVariable("year") int year){
         return publicationAssembler
                 .toCollectionDto(publicationService.returnAllByYear(year));
+    }
+    @GetMapping("/export-xlsx")
+    @ResponseBody
+    public File returnXlsxOfPublicationsDto(){
+        List<PublicationDto> publicationDtoList = publicationAssembler
+                .toCollectionDto(publicationService.returnAllPublications());
+
+        File file =  publicationService.returnXlsxFromPublictaions(publicationDtoList);
+
+        return file;
     }
 
 }
