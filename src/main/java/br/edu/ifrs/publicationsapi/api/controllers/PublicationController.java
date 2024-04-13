@@ -1,18 +1,19 @@
 package br.edu.ifrs.publicationsapi.api.controllers;
 
 import br.edu.ifrs.publicationsapi.api.assemblers.PublicationAssembler;
-import br.edu.ifrs.publicationsapi.domain.dtos.PublicationDto;
+import br.edu.ifrs.publicationsapi.api.dtos.PublicationDto;
 import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import br.edu.ifrs.publicationsapi.domain.services.PublicationService;
 import lombok.AllArgsConstructor;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.util.List;
 
 @AllArgsConstructor
@@ -46,13 +47,20 @@ public class PublicationController {
     }
     @GetMapping("/export-xlsx")
     @ResponseBody
-    public File returnXlsxOfPublicationsDto(){
+    public ResponseEntity<Resource> returnXlsxOfPublicationsDto(){
         List<PublicationDto> publicationDtoList = publicationAssembler
                 .toCollectionDto(publicationService.returnAllPublications());
+        InputStreamResource resource = publicationService.returnXlsxFromPublictaions(publicationDtoList);
 
-        File file =  publicationService.returnXlsxFromPublictaions(publicationDtoList);
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Cache-Control", "no-cache, no-store, must-revalidate");
+        headers.add("Pragma", "no-cache");
+        headers.add("Expires", "0");
 
-        return file;
+        return ResponseEntity.ok()
+                .headers(headers)
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .body(resource);
     }
 
 }

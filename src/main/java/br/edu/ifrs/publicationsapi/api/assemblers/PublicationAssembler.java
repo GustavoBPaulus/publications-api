@@ -1,6 +1,6 @@
 package br.edu.ifrs.publicationsapi.api.assemblers;
 
-import br.edu.ifrs.publicationsapi.domain.dtos.PublicationDto;
+import br.edu.ifrs.publicationsapi.api.dtos.PublicationDto;
 import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;

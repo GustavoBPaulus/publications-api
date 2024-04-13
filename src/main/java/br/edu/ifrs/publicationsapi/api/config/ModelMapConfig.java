@@ -1,6 +1,6 @@
 package br.edu.ifrs.publicationsapi.api.config;
 
-import br.edu.ifrs.publicationsapi.domain.dtos.PublicationDto;
+import br.edu.ifrs.publicationsapi.api.dtos.PublicationDto;
 import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;

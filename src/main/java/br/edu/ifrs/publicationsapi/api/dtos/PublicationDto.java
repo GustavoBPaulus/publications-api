@@ -1,4 +1,4 @@
-package br.edu.ifrs.publicationsapi.domain.dtos;
+package br.edu.ifrs.publicationsapi.api.dtos;
 
 
 

@@ -1,6 +1,7 @@
 package br.edu.ifrs.publicationsapi.domain.services;
 
-import br.edu.ifrs.publicationsapi.domain.dtos.PublicationDto;
+import br.edu.ifrs.publicationsapi.api.dtos.PublicationDto;
+import br.edu.ifrs.publicationsapi.domain.Exception.FileProcessingException;
 import br.edu.ifrs.publicationsapi.domain.models.Publication;
 import br.edu.ifrs.publicationsapi.domain.repositories.PublicationRepository;
 import com.fasterxml.jackson.databind.MappingIterator;
@@ -9,11 +10,14 @@ import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
 import com.github.sett4.dataformat.xlsx.XlsxMapper;
 import lombok.AllArgsConstructor;
+import org.springframework.core.io.InputStreamResource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +60,7 @@ public class PublicationService {
 
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new FileProcessingException("Erro no processamento do arquivo enviado, certifique-se de que o arquivo foi enviado conforme as recomendações e está no formato correto. Caso precise um arquivo validado está na pasta resources.");
         }
 
         return publicationsInputs;
@@ -86,7 +90,7 @@ public class PublicationService {
         return schema;
     }
 
-    public File returnXlsxFromPublictaions(List<PublicationDto> publicationDtoList){
+    public InputStreamResource returnXlsxFromPublictaions(List<PublicationDto> publicationDtoList){
         File file = null;
         try {
              file = File.createTempFile("publicationsExported", ".xlsx");
@@ -97,16 +101,24 @@ public class PublicationService {
                  try {
                      writer.write(pDto);
                  } catch (IOException e) {
-                     throw new RuntimeException(e);
+                     throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado e está no formato correto.");
                  }
              });
              writer.close();
 
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado e está no formato correto.");
         }
-        return  file;
+
+        InputStreamResource resource = null;
+
+        try {
+             resource = new InputStreamResource(new FileInputStream(file));
+        } catch (FileNotFoundException e) {
+            throw new FileProcessingException("Problema ao ler o xlsx temporario criado, certifique-se de que o arquivo foi importado e está no formato correto.");
+        }
+        return  resource;
     }
 
 }
