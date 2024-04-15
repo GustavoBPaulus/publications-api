@@ -24,8 +24,8 @@
   * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications?doi={doi_da_consulta}
     * exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
   * Funcionalidade 3:
-  * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications?doi={doi_da_consulta}
-  * exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
+  * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications/by-year/{ano_da_consulta}
+  * exemplo: localhost:8080/publications/by-year/2022
 * Funcionalidade 4:
   * Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx
   * O arquivo será baixado automaticamente;
