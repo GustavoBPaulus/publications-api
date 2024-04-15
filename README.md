@@ -27,6 +27,8 @@
   * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications/by-year/{ano_da_consulta}
   * exemplo: localhost:8080/publications/by-year/2022
 * Funcionalidade 4:
-  * Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx
-  * O arquivo será baixado automaticamente;
+  * Opção 1:
+   * Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx (caso queira visualizar no software específico o arquivo gerado)
+  * Opção 2:
+   * fazer uma requisição get para localhost:8080/publications/export-xlsx em um cliente rest
  
