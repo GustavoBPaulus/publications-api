@@ -14,7 +14,7 @@
    *  exemplo: localhost:8080/publications/by-year/2022
  * (GET) localhost:8080/publications/export-xlsx
     * Pode ser feito uma requisição get para a url acima em um cliente rest, ou colocar a url diretamente no navegador, a fim de visualizar o arquivo 
-## Passo a passo para testes das funcionalidades utilizando um cliente rest:
+## Como testar as funcionalidades utilizando um cliente rest:
 * Funcionalidade 1:
   * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo POST para localhost:8080/publications/send-csv
   * Postman: na aba body selecione a “opção” form-data;
