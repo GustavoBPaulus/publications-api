@@ -7,7 +7,7 @@
 ## 2 - Testar funcionalidades do projeto, após rodar o projeto na ide, os seguintes endpoints estarão acessíveis no localhost:
 ### Enpoints:
  * (POST) localhost:8080/publications/send-csv
-   * espera no body um form-data do tipo file com a key “arquivo” e o value um arquivo publications.csv (conforme especificação, o arquivo utilizado para validação encontra-se na pasta resources/csvvalidado);
+   * espera no body um form-data (postman) ou Multipart Form (insomnia) do tipo file com a key “arquivo” e o value um arquivo publications.csv (conforme especificação, o arquivo utilizado para validação encontra-se na pasta resources/csvvalidado);
  * (GET) localhost:8080/publications?doi=doi_da_consulta
    * exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
  * (GET) localhost:8080/publications/by-year/{ano_da_consulta}
