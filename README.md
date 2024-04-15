@@ -2,7 +2,7 @@
 ## 1 - clonar repositório
 * Navegar até o diretório aonde se deseja aramazenar o projeto;
 * clonar projeto
- * git clone https://github.com/GustavoBPaulus/publications-api
+  * git clone https://github.com/GustavoBPaulus/publications-api
 * importar o projeto na ide
 ## 2 - Testar funcionalidades do projeto, após rodar o projeto na ide, os seguintes endpoints estarão acessíveis no localhost:
 ### Enpoints:
