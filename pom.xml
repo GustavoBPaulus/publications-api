@@ -52,6 +52,19 @@
             <artifactId>jackson-dataformat-csv</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.modelmapper</groupId>
+            <artifactId>modelmapper</artifactId>
+            <version>3.1.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.sett4</groupId>
+            <artifactId>jackson-dataformat-xlsx-lite</artifactId>
+            <version>2.15.2</version>
+        </dependency>
+
+
 
     </dependencies>
 
