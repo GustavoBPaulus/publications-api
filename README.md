@@ -1,1 +1,32 @@
 # publications-api
+1 - clonar repositório
+* Navegar até o diretório aonde se deseja aramazenar o projeto;
+*clonar projeto
+  git init
+  git clone https://github.com/GustavoBPaulus/publications-api
+*importar o projeto na ide
+2 - Testar funcionalidades do projeto, após rodar o projeto na ide, os seguintes endpoints estarão acessíveis no localhost:
+*Enpoints:
+  (POST) localhost:8080/publications/send-csv
+  espera no body um form-data do tipo file com a key “arquivo” e o value um arquivo publications.csv (conforme especificação, o arquivo utilizado para validação encontra-se na pasta resources/csvvalidado);
+  (GET) localhost:8080/publications?doi=doi_da_consulta
+  exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
+  (GET) localhost:8080/publications/by-year/{ano_da_consulta}
+  exemplo: localhost:8080/publications/by-year/2022
+  (GET) localhost:8080/publications/export-xlsx
+  pode ser colada a url diretamente no navegador, o arquivo será baixado automaticamente;
+*Passo a passo para testes das funcionalidades utilizando um cliente rest:
+**Funcionalidade 1:
+  Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo POST para localhost:8080/publications/send-csv
+  Na aba body selecione a “opção” form-data;
+  Adicionar a palavra “arquivo” no campo key, em value selecionar a opção file “new file from local machine” selecionar o arquivo publications.csv (arquivo validado na pasta resources/csvvalidado); Clicar em send.
+**Funcionalidade 2:
+  Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications?doi={doi_da_consulta}
+    exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
+**Funcionalidade 3:
+  Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications?doi={doi_da_consulta}
+  exemplo: localhost:8080/publications?doi=10.1016/j.scitotenv.2024.171076
+**Funcionalidade 4:
+  Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx
+  o arquivo será baixado automaticamente;
+ 
