@@ -28,9 +28,9 @@
   * exemplo: localhost:8080/publications/by-year/2022
 * Funcionalidade 4:
   * Opção 1:
-   * Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx (caso queira visualizar no software específico o arquivo gerado)
+    * Em um navegador pode ser feito a requisição para: localhost:8080/publications/export-xlsx (caso queira visualizar no software específico o arquivo gerado)
   * Opção 2:
-   * fazer uma requisição get para localhost:8080/publications/export-xlsx em um cliente rest
+    * fazer uma requisição get para localhost:8080/publications/export-xlsx em um cliente rest
   ### obs:
    * uma outra opção para testar os endpoints é via curl, no meu caso prefiro utilizar um cliente rest, por facilitar a visualização e organização;
  
