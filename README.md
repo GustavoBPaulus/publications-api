@@ -17,7 +17,8 @@
 ## Passo a passo para testes das funcionalidades utilizando um cliente rest:
 * Funcionalidade 1:
   * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo POST para localhost:8080/publications/send-csv
-  * Na aba body selecione a “opção” form-data;
+  * Postman: na aba body selecione a “opção” form-data;
+  * Insomnia: na aba body selecione a “opção” Multipart Form;
   * Adicionar a palavra “arquivo” no campo key, em value selecionar a opção file “new file from local machine” selecionar o arquivo publications.csv (arquivo validado na pasta resources/csvvalidado); Clicar em send.
 * Funcionalidade 2:
   * Em um cliente rest (exemplo: postman, insomnia) crie uma requisição do tipo GET para localhost:8080/publications?doi={doi_da_consulta}
