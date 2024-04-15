@@ -1,6 +1,6 @@
 # publications-api
 ## 1 - clonar repositório
-* Navegar até o diretório aonde se deseja aramazenar o projeto;
+* Navegar até o diretório aonde se deseja adicionar o projeto;
 * clonar projeto
   * git clone https://github.com/GustavoBPaulus/publications-api
 * importar o projeto na ide
