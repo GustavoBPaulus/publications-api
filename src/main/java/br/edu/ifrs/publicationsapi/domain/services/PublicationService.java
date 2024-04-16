@@ -60,7 +60,7 @@ public class PublicationService {
 
 
         } catch (IOException e) {
-            throw new FileProcessingException("Erro no processamento do arquivo enviado, certifique-se de que o arquivo foi enviado conforme as recomendações e está no formato correto. Caso precise um arquivo validado está na pasta resources.");
+            throw new FileProcessingException("Erro no processamento do arquivo enviado, certifique-se de que o arquivo foi enviado conforme as especificações.");
         }
 
         return publicationsInputs;
@@ -101,14 +101,14 @@ public class PublicationService {
                  try {
                      writer.write(pDto);
                  } catch (IOException e) {
-                     throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado e está no formato correto.");
+                     throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado conforme as especificações.");
                  }
              });
              writer.close();
 
 
         } catch (IOException e) {
-            throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado e está no formato correto.");
+            throw new FileProcessingException("Erro na criação do xlsx, certifique-se de que o arquivo foi importado conforme as especificações.");
         }
 
         InputStreamResource resource = null;
@@ -116,7 +116,7 @@ public class PublicationService {
         try {
              resource = new InputStreamResource(new FileInputStream(file));
         } catch (FileNotFoundException e) {
-            throw new FileProcessingException("Problema ao ler o xlsx temporario criado, certifique-se de que o arquivo foi importado e está no formato correto.");
+            throw new FileProcessingException("Problema ao ler o xlsx temporario criado, certifique-se de que o arquivo foi importado conforme as especificações.");
         }
         return  resource;
     }

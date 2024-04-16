@@ -32,7 +32,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(MultipartException.class)
     public ProblemDetail handleMultipartException(MultipartException e){
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        problemDetail.setTitle("Faça a submissão do arquivo selecionando a opção form-data do http client, na chave digite 'arquivo' e no value selecione o arquivo no formato especificado.");
+        problemDetail.setTitle("Siga as instruções de submissão constantes no arquivo README.");
         problemDetail.setType(URI.create("https://publicationsapi.ifrs.edu.br/erros/erro-na-submissao"));
         return problemDetail;
     }
